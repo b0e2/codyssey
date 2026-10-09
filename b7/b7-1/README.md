@@ -21,6 +21,8 @@
 
 까무룩은 잠들기 어려운 밤, 약방 주인에게 마음을 털어놓고 마법약과 짧은 위로를 받는 웹 서비스입니다. 잘 정리된 말이 아니어도 괜찮아요. 오늘 마음에 남은 이야기부터 들려주세요.
 
+[원본 팀 프로젝트](https://github.com/peachily/codyssey1-termproject)의 최종 상태를 이 폴더에 옮겼습니다. 팀원별 작업 내역은 [팀 소개](docs/TEAM.md)에서 확인할 수 있습니다.
+
 ## 약방 이용 방법
 
 처음 방문했다면 아이디와 비밀번호로 가입한 뒤 로그인해 주세요.
@@ -86,7 +88,7 @@
 
 ### 설정 순서
 
-1. 저장소 루트의 [.env.example](.env.example)을 `.env`로 복사합니다.
+1. `codyssey` 저장소에서 `b7/b7-1` 폴더로 이동한 뒤 [.env.example](.env.example)을 `.env`로 복사합니다.
 2. `SECRET_KEY`와 `CODYSSEY_API_KEY`를 입력하고, 나머지 변수는 실행 환경에 맞게 설정합니다.
 3. 로컬 백엔드 실행 시 `--env-file .env`로 설정을 전달합니다. Railway에서는 서비스 **Variables**에 등록합니다.
 

@@ -5,7 +5,7 @@
 ## 준비
 
 - Python 3.14, Node.js 22.12 이상인 22 버전 또는 24 이상, npm.
-- 아래 명령은 **저장소 루트** 기준.
+- 아래 명령은 `codyssey/b7/b7-1` 프로젝트 폴더 기준.
 
 ```sh
 python3 -m venv .venv
@@ -62,6 +62,8 @@ python -m uvicorn app.main:app --env-file .env --host 127.0.0.1 --port 8000
 접속: <http://127.0.0.1:8000>. 빌드 변경 후 서버 재시작 필요.
 
 ## Railway 배포 구조
+
+아래 설정은 [원본 팀 프로젝트](https://github.com/peachily/codyssey1-termproject)의 배포를 설명합니다. `codyssey`로 파일을 옮긴 것만으로 기존 Railway 서비스의 연결 저장소나 배포 설정이 변경되지는 않습니다.
 
 | 항목 | 설정 |
 | --- | --- |
