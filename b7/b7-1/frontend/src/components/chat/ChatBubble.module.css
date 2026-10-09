@@ -1,0 +1,2 @@
+.bubble { padding: var(--space-4) var(--space-6); white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-display); color: var(--color-cream-100); }
+.speaker { display: block; font-family: var(--font-body); font-size: var(--font-size-small); color: var(--color-cream-200); margin-bottom: var(--space-2); }
