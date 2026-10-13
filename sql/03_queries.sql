@@ -112,3 +112,41 @@ SELECT id, title, price
 FROM book
 WHERE price > (SELECT AVG(price) FROM book)
 ORDER BY price DESC, id;
+
+-- Q16. [UPDATE] 반납 예정일이 지난 미반납 대여를 연체(OVERDUE) 상태로 변경
+SELECT id, member_id, book_id, due_date, status
+FROM rental
+WHERE returned_at IS NULL AND due_date < '2026-10-13';
+
+UPDATE rental
+SET status = 'OVERDUE'
+WHERE returned_at IS NULL
+  AND due_date < '2026-10-13';
+
+SELECT id, member_id, book_id, due_date, status
+FROM rental
+WHERE status = 'OVERDUE';
+
+-- Q17. [DELETE] 2025년 이전에 가입했고 대여 기록이 없는 휴면 회원 삭제
+SELECT id, name, joined_at
+FROM member
+WHERE joined_at < '2025-01-01'
+  AND id NOT IN (SELECT member_id FROM rental);
+
+DELETE FROM member
+WHERE joined_at < '2025-01-01'
+  AND id NOT IN (SELECT member_id FROM rental);
+
+SELECT COUNT(*) AS member_count
+FROM member;
+
+-- Q18. [인덱스] 회원별 대여 조회를 위한 rental.member_id 인덱스 생성
+-- 이유: FK 컬럼은 조인·회원별 조회에 자주 쓰이는데 SQLite는 FK에 인덱스를 자동으로 만들지 않는다
+-- SQLite 전용: EXPLAIN QUERY PLAN으로 실행 계획 확인
+EXPLAIN QUERY PLAN
+SELECT * FROM rental WHERE member_id = 1;
+
+CREATE INDEX idx_rental_member_id ON rental (member_id);
+
+EXPLAIN QUERY PLAN
+SELECT * FROM rental WHERE member_id = 1;
