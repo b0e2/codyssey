@@ -45,3 +45,29 @@ INNER JOIN book b ON b.id = r.book_id
 INNER JOIN category c ON c.id = b.category_id
 WHERE c.name = 'IT'
 ORDER BY m.id, r.rented_at;
+
+-- 5. 실행 계획: JOIN은 중복 제거·정렬용 임시 B-Tree가 추가되고,
+--    서브쿼리는 안쪽 결과를 목록으로 만든 뒤 회원을 PK로 찾는다. 두 방식 모두 rental은 전체를 읽는다
+-- SQLite 전용: EXPLAIN QUERY PLAN
+EXPLAIN QUERY PLAN
+SELECT DISTINCT m.id, m.name
+FROM member m
+INNER JOIN rental r ON r.member_id = m.id
+INNER JOIN book b ON b.id = r.book_id
+INNER JOIN category c ON c.id = b.category_id
+WHERE c.name = 'IT'
+ORDER BY m.id;
+
+EXPLAIN QUERY PLAN
+SELECT m.id, m.name
+FROM member m
+WHERE m.id IN (
+    SELECT r.member_id
+    FROM rental r
+    WHERE r.book_id IN (
+        SELECT b.id
+        FROM book b
+        WHERE b.category_id = (SELECT id FROM category WHERE name = 'IT')
+    )
+)
+ORDER BY m.id;
