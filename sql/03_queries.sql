@@ -33,3 +33,36 @@ SELECT id, title, author
 FROM book
 WHERE title LIKE '%의 %'
 ORDER BY title;
+
+-- Q06. [INNER JOIN] 최근 대여 10건에 회원 이름과 도서 제목을 붙여 조회
+SELECT r.id, m.name AS member_name, b.title, r.rented_at, r.status
+FROM rental r
+INNER JOIN member m ON m.id = r.member_id
+INNER JOIN book b ON b.id = r.book_id
+ORDER BY r.rented_at DESC
+LIMIT 10;
+
+-- Q07. [INNER JOIN] 도서 목록을 카테고리 이름과 함께 카테고리·가격 순으로 조회
+SELECT c.name AS category, b.title, b.author, b.price
+FROM book b
+INNER JOIN category c ON c.id = b.category_id
+ORDER BY c.id, b.price DESC, b.id;
+
+-- Q08. [INNER JOIN] 반납 예정일이 지났는데 반납되지 않은 대여와 회원 연락처 조회
+-- SQLite 전용: julianday()로 날짜 차이 계산
+SELECT r.id, m.name, m.phone, b.title, r.due_date,
+       CAST(julianday('2026-10-13') - julianday(r.due_date) AS INTEGER) AS overdue_days
+FROM rental r
+INNER JOIN member m ON m.id = r.member_id
+INNER JOIN book b ON b.id = r.book_id
+WHERE r.returned_at IS NULL
+  AND r.due_date < '2026-10-13'
+ORDER BY overdue_days DESC;
+
+-- Q09. [LEFT JOIN] 모든 도서의 현재 대여 가능 여부 조회 (대여 기록이 없는 도서 포함)
+SELECT b.id, b.title,
+       CASE WHEN r.id IS NULL THEN '대여 가능' ELSE '대여 중' END AS availability,
+       r.due_date
+FROM book b
+LEFT JOIN rental r ON r.book_id = b.id AND r.returned_at IS NULL
+ORDER BY b.id;
