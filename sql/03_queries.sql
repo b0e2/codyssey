@@ -66,3 +66,49 @@ SELECT b.id, b.title,
 FROM book b
 LEFT JOIN rental r ON r.book_id = b.id AND r.returned_at IS NULL
 ORDER BY b.id;
+
+-- Q10. [집계] 회원별 대여 횟수 조회 (대여 기록이 없는 회원은 0)
+SELECT m.id, m.name, COUNT(r.id) AS rental_count
+FROM member m
+LEFT JOIN rental r ON r.member_id = m.id
+GROUP BY m.id, m.name
+ORDER BY rental_count DESC, m.id;
+
+-- Q11. [집계] 카테고리별 도서 수와 평균 가격 조회 (도서가 없는 카테고리 포함)
+SELECT c.name AS category, COUNT(b.id) AS book_count, ROUND(AVG(b.price)) AS avg_price
+FROM category c
+LEFT JOIN book b ON b.category_id = c.id
+GROUP BY c.id, c.name
+ORDER BY book_count DESC, c.id;
+
+-- Q12. [집계] 회원별 전체 대여 횟수와 연체료 합계 조회 (연체료가 있는 회원만)
+SELECT m.name, COUNT(r.id) AS rental_count, SUM(r.late_fee) AS total_late_fee
+FROM rental r
+INNER JOIN member m ON m.id = r.member_id
+GROUP BY m.id, m.name
+HAVING SUM(r.late_fee) > 0
+ORDER BY total_late_fee DESC;
+
+-- Q13. [집계] 대여 횟수 기준 인기 도서 3위까지 조회 (동률은 같은 순위)
+SELECT ranking, title, rental_count
+FROM (
+    SELECT b.title, COUNT(r.id) AS rental_count,
+           RANK() OVER (ORDER BY COUNT(r.id) DESC) AS ranking
+    FROM book b
+    INNER JOIN rental r ON r.book_id = b.id
+    GROUP BY b.id, b.title
+) ranked
+WHERE ranking <= 3
+ORDER BY ranking, title;
+
+-- Q14. [서브쿼리] 대여 기록이 한 번도 없는 회원 조회
+SELECT id, name, email, joined_at
+FROM member
+WHERE id NOT IN (SELECT member_id FROM rental)
+ORDER BY id;
+
+-- Q15. [서브쿼리] 전체 도서 평균 가격보다 비싼 도서 조회
+SELECT id, title, price
+FROM book
+WHERE price > (SELECT AVG(price) FROM book)
+ORDER BY price DESC, id;
