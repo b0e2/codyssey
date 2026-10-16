@@ -1,0 +1,77 @@
+-- 도서 대여 핵심 지표 3개
+-- 기준일: 2026-10-13
+
+-- SQLite 전용: FK 검사는 연결마다 기본으로 꺼져 있다
+PRAGMA foreign_keys = ON;
+
+-- 지표 1. 월별 대여 건수와 이용 회원 수 추이
+-- SQLite 전용: strftime('%Y-%m', 날짜)로 연-월 추출
+SELECT strftime('%Y-%m', rented_at) AS month,
+       COUNT(*) AS rental_count,
+       COUNT(DISTINCT member_id) AS active_members
+FROM rental
+GROUP BY month
+ORDER BY month;
++---------+--------------+----------------+
+|  month  | rental_count | active_members |
++---------+--------------+----------------+
+| 2026-07 |            7 |              5 |
+| 2026-08 |            8 |              8 |
+| 2026-09 |            9 |              8 |
+| 2026-10 |            7 |              7 |
++---------+--------------+----------------+
+
+-- 지표 2. 카테고리별 대여 건수와 전체 대비 비중(%)
+SELECT c.name AS category,
+       COUNT(r.id) AS rental_count,
+       ROUND(100.0 * COUNT(r.id) / (SELECT COUNT(*) FROM rental), 1) AS share_pct
+FROM category c
+LEFT JOIN book b ON b.category_id = c.id
+LEFT JOIN rental r ON r.book_id = b.id
+GROUP BY c.id, c.name
+ORDER BY rental_count DESC, c.id;
++----------+--------------+-----------+
+| category | rental_count | share_pct |
++----------+--------------+-----------+
+| 소설     |            9 |      29.0 |
+| IT       |            9 |      29.0 |
+| 인문     |            4 |      12.9 |
+| 자기계발 |            3 |       9.7 |
+| 역사     |            2 |       6.5 |
+| 과학     |            2 |       6.5 |
+| 경제경영 |            2 |       6.5 |
+| 에세이   |            0 |       0.0 |
+| 어린이   |            0 |       0.0 |
+| 만화     |            0 |       0.0 |
++----------+--------------+-----------+
+
+-- 지표 3. 회원별 연체율 (연체 반납 + 반납 예정일이 지난 미반납) / 전체 대여
+SELECT name, rental_count, overdue_count,
+       ROUND(100.0 * overdue_count / rental_count, 1) AS overdue_rate_pct
+FROM (
+    SELECT m.id, m.name,
+           COUNT(r.id) AS rental_count,
+           SUM(CASE
+                   WHEN r.late_fee > 0 THEN 1
+                   WHEN r.returned_at IS NULL AND r.due_date < '2026-10-13' THEN 1
+                   ELSE 0
+               END) AS overdue_count
+    FROM member m
+    INNER JOIN rental r ON r.member_id = m.id
+    GROUP BY m.id, m.name
+) member_stats
+ORDER BY overdue_rate_pct DESC, rental_count DESC, id;
++--------+--------------+---------------+------------------+
+|  name  | rental_count | overdue_count | overdue_rate_pct |
++--------+--------------+---------------+------------------+
+| 박도윤 |            4 |             3 |             75.0 |
+| 윤수아 |            2 |             1 |             50.0 |
+| 정시우 |            3 |             1 |             33.3 |
+| 김민준 |            5 |             1 |             20.0 |
+| 이서연 |            5 |             1 |             20.0 |
+| 최하은 |            3 |             0 |              0.0 |
+| 강지민 |            3 |             0 |              0.0 |
+| 조예준 |            2 |             0 |              0.0 |
+| 장하준 |            2 |             0 |              0.0 |
+| 임지아 |            2 |             0 |              0.0 |
++--------+--------------+---------------+------------------+

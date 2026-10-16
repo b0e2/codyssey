@@ -1,0 +1,127 @@
+-- 같은 요구를 JOIN과 서브쿼리로 각각 조회
+-- 요구: IT 카테고리 도서를 한 번이라도 빌린 회원
+
+-- SQLite 전용: FK 검사는 연결마다 기본으로 꺼져 있다
+PRAGMA foreign_keys = ON;
+
+-- 1. JOIN: 테이블을 이어 붙인 뒤 조건으로 거른다
+SELECT DISTINCT m.id, m.name
+FROM member m
+INNER JOIN rental r ON r.member_id = m.id
+INNER JOIN book b ON b.id = r.book_id
+INNER JOIN category c ON c.id = b.category_id
+WHERE c.name = 'IT'
+ORDER BY m.id;
++----+--------+
+| id |  name  |
++----+--------+
+|  1 | 김민준 |
+|  2 | 이서연 |
+|  4 | 최하은 |
+|  6 | 강지민 |
+|  7 | 조예준 |
++----+--------+
+
+-- 2. 서브쿼리: 안쪽 쿼리로 회원 id 목록을 만들고 바깥에서 거른다
+SELECT m.id, m.name
+FROM member m
+WHERE m.id IN (
+    SELECT r.member_id
+    FROM rental r
+    WHERE r.book_id IN (
+        SELECT b.id
+        FROM book b
+        WHERE b.category_id = (SELECT id FROM category WHERE name = 'IT')
+    )
+)
+ORDER BY m.id;
++----+--------+
+| id |  name  |
++----+--------+
+|  1 | 김민준 |
+|  2 | 이서연 |
+|  4 | 최하은 |
+|  6 | 강지민 |
+|  7 | 조예준 |
++----+--------+
+
+-- 3. 차이: JOIN은 대여 건마다 행이 생겨 DISTINCT 없이는 회원이 중복된다
+SELECT m.id, m.name, COUNT(*) AS joined_rows
+FROM member m
+INNER JOIN rental r ON r.member_id = m.id
+INNER JOIN book b ON b.id = r.book_id
+INNER JOIN category c ON c.id = b.category_id
+WHERE c.name = 'IT'
+GROUP BY m.id, m.name
+HAVING COUNT(*) > 1;
++----+--------+-------------+
+| id |  name  | joined_rows |
++----+--------+-------------+
+|  1 | 김민준 |           3 |
+|  4 | 최하은 |           2 |
+|  6 | 강지민 |           2 |
++----+--------+-------------+
+
+-- 4. 차이: JOIN은 연결된 테이블의 컬럼(빌린 도서 제목)도 함께 조회할 수 있다
+SELECT m.name, b.title, r.rented_at
+FROM member m
+INNER JOIN rental r ON r.member_id = m.id
+INNER JOIN book b ON b.id = r.book_id
+INNER JOIN category c ON c.id = b.category_id
+WHERE c.name = 'IT'
+ORDER BY m.id, r.rented_at;
++--------+-------------------+------------+
+|  name  |       title       | rented_at  |
++--------+-------------------+------------+
+| 김민준 | 클린 코드         | 2026-07-01 |
+| 김민준 | 이펙티브 자바     | 2026-07-10 |
+| 김민준 | 혼자 공부하는 SQL | 2026-08-04 |
+| 이서연 | 클린 코드         | 2026-09-08 |
+| 최하은 | 클린 코드         | 2026-08-22 |
+| 최하은 | 클린 코드         | 2026-10-03 |
+| 강지민 | 클린 코드         | 2026-08-02 |
+| 강지민 | 이펙티브 자바     | 2026-10-07 |
+| 조예준 | 혼자 공부하는 SQL | 2026-09-17 |
++--------+-------------------+------------+
+
+-- 5. 실행 계획: JOIN은 중복 제거·정렬용 임시 B-Tree가 추가되고,
+--    서브쿼리는 안쪽 결과를 목록으로 만든 뒤 회원을 PK로 찾는다. 두 방식 모두 rental은 전체를 읽는다
+-- SQLite 전용: EXPLAIN QUERY PLAN
+EXPLAIN QUERY PLAN
+SELECT DISTINCT m.id, m.name
+FROM member m
+INNER JOIN rental r ON r.member_id = m.id
+INNER JOIN book b ON b.id = r.book_id
+INNER JOIN category c ON c.id = b.category_id
+WHERE c.name = 'IT'
+ORDER BY m.id;
+QUERY PLAN
+|--SEARCH c USING COVERING INDEX sqlite_autoindex_category_1 (name=?)
+|--SCAN r
+|--SEARCH m USING INTEGER PRIMARY KEY (rowid=?)
+|--SEARCH b USING INTEGER PRIMARY KEY (rowid=?)
+|--USE TEMP B-TREE FOR DISTINCT
+`--USE TEMP B-TREE FOR ORDER BY
+
+EXPLAIN QUERY PLAN
+SELECT m.id, m.name
+FROM member m
+WHERE m.id IN (
+    SELECT r.member_id
+    FROM rental r
+    WHERE r.book_id IN (
+        SELECT b.id
+        FROM book b
+        WHERE b.category_id = (SELECT id FROM category WHERE name = 'IT')
+    )
+)
+ORDER BY m.id;
+QUERY PLAN
+|--SEARCH m USING INTEGER PRIMARY KEY (rowid=?)
+`--LIST SUBQUERY 3
+   |--SCAN r
+   `--LIST SUBQUERY 2
+      |--SCAN b
+      |--SCALAR SUBQUERY 1
+      |  `--SEARCH category USING COVERING INDEX sqlite_autoindex_category_1 (name=?)
+      `--CREATE BLOOM FILTER
