@@ -88,7 +88,7 @@
 
 ### 설정 순서
 
-1. `codyssey` 저장소에서 `b7/b7-1` 폴더로 이동한 뒤 [.env.example](.env.example)을 `.env`로 복사합니다.
+1. `codyssey` 저장소에서 `b7` 폴더로 이동한 뒤 [.env.example](.env.example)을 `.env`로 복사합니다.
 2. `SECRET_KEY`와 `CODYSSEY_API_KEY`를 입력하고, 나머지 변수는 실행 환경에 맞게 설정합니다.
 3. 로컬 백엔드 실행 시 `--env-file .env`로 설정을 전달합니다. Railway에서는 서비스 **Variables**에 등록합니다.
 

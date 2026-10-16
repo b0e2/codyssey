@@ -53,7 +53,7 @@ erDiagram
 
 ## 사용자별 기록 조회 SQL
 
-**준비:** 테스트 계정으로 가입·대화 후, 저장소 루트에서 실행합니다. SQLite CLI가 필요합니다.
+**준비:** 테스트 계정으로 가입·대화 후, `codyssey/b7` 프로젝트 폴더에서 실행합니다. SQLite CLI가 필요합니다.
 
 ```sh
 sqlite3 -readonly ./chatbot.db
@@ -87,7 +87,7 @@ GROUP BY date_kst ORDER BY date_kst DESC;
 
 ## 기존 검증 도구
 
-저장소 루트에서 실행합니다. Python 도구는 표준 라이브러리만 사용하며 DB를 읽기 전용으로 엽니다.
+`codyssey/b7` 프로젝트 폴더에서 실행합니다. Python 도구는 표준 라이브러리만 사용하며 DB를 읽기 전용으로 엽니다.
 
 ```sh
 python scripts/check_db.py --database ./chatbot.db --user-id 1 --limit 20

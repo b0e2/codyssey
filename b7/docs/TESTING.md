@@ -32,7 +32,7 @@
 
 ## 검증 실행
 
-[환경 준비](DEPLOYMENT.md) 후 **저장소 루트**에서 실행합니다.
+[환경 준비](DEPLOYMENT.md) 후 **프로젝트 폴더(`codyssey/b7`)**에서 실행합니다.
 
 ```sh
 python -m unittest discover -s tests -v

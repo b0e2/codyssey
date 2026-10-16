@@ -5,7 +5,7 @@
 ## 준비
 
 - Python 3.14, Node.js 22.12 이상인 22 버전 또는 24 이상, npm.
-- 아래 명령은 `codyssey/b7/b7-1` 프로젝트 폴더 기준.
+- 아래 명령은 `codyssey/b7` 프로젝트 폴더 기준.
 
 ```sh
 python3 -m venv .venv
