@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="343" viewBox="0 0 800 343" role="img" aria-labelledby="title description">
+  <title id="title">정렬 알고리즘 실행 시간 비교</title>
+  <desc id="description">입력 100, 500, 1000, 2000개에서 병합 정렬은 0.050, 0.275, 0.612, 1.346밀리초, 삽입 정렬은 0.056, 1.572, 6.075, 25.046밀리초를 기록했습니다. 시드 42, 동일 입력, 5회 평균입니다.</desc>
+  <rect x="0.5" y="0.5" width="799" height="342" rx="13" fill="#f8f7fc" stroke="#d6d0e3"/>
+  <g font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" fill="#241c37">
+    <text x="28" y="42" font-size="23" font-weight="700">병합 정렬과 삽입 정렬</text>
+    <text x="28" y="66" font-size="14" fill="#504760">입력 크기별 평균 실행 시간(ms) · 짧을수록 빠름</text>
+    <g stroke="#d8d2e4" stroke-width="1">
+      <path d="M190 87V269 M370 87V269 M550 87V269 M730 87V269"/>
+      <path d="M190 269H730"/>
+    </g>
+    <g font-size="15" font-weight="650">
+      <text x="28" y="113">100</text>
+      <text x="28" y="157">500</text>
+      <text x="28" y="201">1,000</text>
+      <text x="28" y="245">2,000</text>
+    </g>
+    <g font-size="13" fill="#504760">
+      <text x="105" y="104">병합 정렬</text><text x="105" y="122">삽입 정렬</text>
+      <text x="105" y="148">병합 정렬</text><text x="105" y="166">삽입 정렬</text>
+      <text x="105" y="192">병합 정렬</text><text x="105" y="210">삽입 정렬</text>
+      <text x="105" y="236">병합 정렬</text><text x="105" y="254">삽입 정렬</text>
+    </g>
+    <g fill="#7460a8">
+      <rect x="190" y="94" width="0.9" height="12"/>
+      <rect x="190" y="138" width="4.95" height="12" rx="2"/>
+      <rect x="190" y="182" width="11.016" height="12" rx="2"/>
+      <rect x="190" y="226" width="24.228" height="12" rx="2"/>
+    </g>
+    <g fill="#438778">
+      <rect x="190" y="112" width="1.008" height="12"/>
+      <rect x="190" y="156" width="28.296" height="12" rx="2"/>
+      <rect x="190" y="200" width="109.35" height="12" rx="2"/>
+      <rect x="190" y="244" width="450.828" height="12" rx="2"/>
+    </g>
+    <g font-size="13" style="font-variant-numeric:tabular-nums">
+      <text x="199" y="104">0.050</text><text x="200" y="122">0.056</text>
+      <text x="203" y="148">0.275</text><text x="226" y="166">1.572</text>
+      <text x="209" y="192">0.612</text><text x="307" y="210">6.075</text>
+      <text x="222" y="236">1.346</text><text x="649" y="254">25.046</text>
+    </g>
+    <g font-size="13" text-anchor="middle" fill="#504760">
+      <text x="190" y="289">0</text><text x="370" y="289">10</text>
+      <text x="550" y="289">20</text><text x="730" y="289">30 ms</text>
+    </g>
+    <text x="28" y="320" font-size="13" fill="#504760">시드 42 · 각 5회 평균 · 입력 생성 시간 제외</text>
+  </g>
+</svg>
