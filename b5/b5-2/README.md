@@ -10,9 +10,10 @@
 
 Python 3.9 이상이 필요하며, 별도 패키지는 설치하지 않아도 됩니다. `python`이 Python 3를 실행하는 환경에서는 `python3` 대신 사용할 수 있습니다.
 
-저장소 루트에서 실행합니다.
+`codyssey` 저장소 루트에서 프로젝트 폴더로 이동해 실행합니다.
 
 ```bash
+cd b5/b5-2
 python3 main.py
 ```
 
@@ -77,6 +78,8 @@ search "login feature"
 커밋 ID는 같은 세션 안에서 유일한 증가 카운터의 16진수 표현입니다. 파일 내용에서 계산한 해시는 아닙니다.
 
 ## 테스트와 벤치마크
+
+프로젝트 폴더(`codyssey/b5/b5-2`)에서 실행합니다.
 
 ```bash
 python3 -m unittest discover -s tests
