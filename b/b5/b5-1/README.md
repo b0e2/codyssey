@@ -22,7 +22,7 @@ Redis의 일부 명령을 대화형 CLI에서 실행하는 프로젝트로, 별�
 `codyssey` 저장소 루트에서 다음 명령을 실행합니다.
 
 ```bash
-cd b5/b5-1
+cd b/b5/b5-1
 python3 -m mini_redis
 ```
 
@@ -128,7 +128,7 @@ mini-redis> POLL alice
 ## 프로젝트 구조
 
 ```text
-b5/b5-1/
+b/b5/b5-1/
 ├── mini_redis/
 │   ├── __init__.py
 │   ├── __main__.py           # 대화형 입력 및 출력
@@ -168,7 +168,7 @@ print(bst.inorder())  # [1, 2, 3, 4]
 
 ## 테스트
 
-프로젝트 폴더(`codyssey/b5/b5-1`)에서 전체 테스트를 실행합니다.
+프로젝트 폴더(`codyssey/b/b5/b5-1`)에서 전체 테스트를 실행합니다.
 
 ```bash
 python3 -m unittest discover -s tests -v

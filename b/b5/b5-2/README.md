@@ -13,7 +13,7 @@ Python 3.9 이상이 필요하며, 별도 패키지는 설치하지 않아도 �
 `codyssey` 저장소 루트에서 프로젝트 폴더로 이동해 실행합니다.
 
 ```bash
-cd b5/b5-2
+cd b/b5/b5-2
 python3 main.py
 ```
 
@@ -79,7 +79,7 @@ search "login feature"
 
 ## 테스트와 벤치마크
 
-프로젝트 폴더(`codyssey/b5/b5-2`)에서 실행합니다.
+프로젝트 폴더(`codyssey/b/b5/b5-2`)에서 실행합니다.
 
 ```bash
 python3 -m unittest discover -s tests
