@@ -27,7 +27,7 @@ usermod -aG docker ubuntu || true
 
 rm -rf "${APP_DIR}"
 git clone "${REPO_URL}" "${APP_DIR}"
-cd "${APP_DIR}/b3/b3-1"
+cd "${APP_DIR}/b/b3/b3-1"
 
 docker build -t "${IMAGE_TAG}" .
 
