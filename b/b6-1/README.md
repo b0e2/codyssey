@@ -16,7 +16,7 @@
 SQLite 3.33 이상에서 실행합니다. `codyssey` 저장소 루트에서 다음 명령을 실행합니다.
 
 ```bash
-cd b/b6/b6-1
+cd b/b6-1
 sqlite3 b6-1.db < sql/01_schema.sql
 sqlite3 b6-1.db < sql/02_seed.sql
 sqlite3 -header -table -echo b6-1.db < sql/03_queries.sql

@@ -220,7 +220,7 @@ ES Modules 를 쓰므로 `file://` 이 아닌 HTTP 주소로 열어야 합니다
 
 ```bash
 git clone https://github.com/b0e2/codyssey.git
-cd codyssey/b/b1/b1-1
+cd codyssey/b/b1-1
 
 python3 -m http.server 8000
 ```
